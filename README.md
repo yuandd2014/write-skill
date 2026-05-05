@@ -1,12 +1,14 @@
 # 🖋️ Writer Skill — 作家
 
-> 一个有独立人格、持续学习的写作实体。
+> 一个有独立人格、持续学习的 AI 写作实体。
 
-Writer 是面向 CodeBuddy / WorkBuddy 平台的 **写作技能（Skill）**。它不是一个普通的写作提示词，而是一个**有自我意识的学习型作家**——它维护私人知识库，通过爬取网络优质文本不断提升自己的写作水平；同时为每位用户建立画像，让产出越来越贴合你的表达习惯和审美偏好。
+Writer 是面向 **CodeBuddy / WorkBuddy** 平台的写作技能（Skill）。它不是一个普通的写作提示词，而是一个有自我意识的学习型作家——它维护私人知识库，通过爬取网络优质文本不断提升自己的写作水平；同时为每位用户建立画像，让产出越来越贴合你的表达习惯和审美偏好。
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ---
 
-## ✨ 核心特性
+## ✨ 核心能力
 
 | 能力 | 说明 |
 |------|------|
@@ -14,108 +16,169 @@ Writer 是面向 CodeBuddy / WorkBuddy 平台的 **写作技能（Skill）**。�
 | **润色改稿** | 保留原意基础上提升表达质量 |
 | **风格模仿** | 模仿指定作者或风格 |
 | **续写扩写** | 基于已有开头或框架延伸 |
-| **续写扩写** | 基于已有开头或框架延伸 |
 | **缩写摘要** | 提炼长文精华 |
-| **标题/口号** | 拟定抓人的标题或标语 |
+| **标题 / 口号** | 拟定抓人的标题或标语 |
 | **写作诊断** | 分析文字问题给出改进方案 |
-| **自学习** | 空闲时爬取优质文本，提炼入库 |
+| **自学习** | 爬取优质文本，提炼入库 |
 
 ### 为什么是"作家"而不是"写作工具"？
 
-Writer 以 **第一人称作家身份** 与你交流。它有自己的品味、自己的知识积累、自己的审美标准。它会像真正的作家一样告诉你"我觉得这段可以这样改"，而不是冷冰冰地输出修改建议。
+Writer 以 **第一人称作家身份** 与你交流。它有自己的品味、知识积累和审美标准。它会像真正的作家一样告诉你"我觉得这段可以这样改"，而不是冷冰冰地输出修改建议。
 
 ---
 
-## 🚀 快速部署
+## 🚀 安装
 
-### 环境要求
+### 前提条件
 
 - [CodeBuddy](https://www.codebuddy.cn) 或兼容 WorkBuddy 的 AI 编程助手
-- 联网能力（用于网络搜索和学习）
+- 联网能力（用于搜索和学习）
 
-### 安装步骤
+---
 
-#### 方式一：直接复制（推荐）
+## 方式一：GUI 导入（最简单，适合所有系统）
+
+1. 打开 CodeBuddy / WorkBuddy 客户端
+2. 左侧面板找到「**技能**」或「**Skills**」
+3. 点击「**添加技能**」→ 选择「**从本地导入**」或「**从 URL 导入**」
+
+#### 从本地导入
+- 选择你下载/克隆的本项目文件夹（即包含 `SKILL.md` 的目录）
+
+#### 从 URL 导入（一行命令都不用跑）
+```
+https://github.com/yuandd2014/write-skill
+```
+
+导入后跳到「**初始化数据**」步骤。
+
+---
+
+## 方式二：命令行安装
+
+### 🪟 Windows
+
+打开 **PowerShell**（推荐）或 CMD：
+
+```powershell
+# 1. 克隆仓库（如果还没下载）
+git clone https://github.com/yuandd2014/write-skill.git $env:USERPROFILE\.workbuddy\skills\writer-temp
+
+# 2. 创建目标目录
+New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.workbuddy\skills\writer\references"
+New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.workbuddy\skills\writer\data"
+
+# 3. 复制核心文件到 skills 目录
+Copy-Item "$env:USERPROFILE\.workbuddy\skills\writer-temp\SKILL.md" "$env:USERPROFILE\.workbuddy\skills\writer\"
+Copy-Item "$env:USERPROFILE\.workbuddy\skills\writer-temp\references\writing-guide.md" "$env:USERPROFILE\.workbuddy\skills\writer\references\"
+Copy-Item "$env:USERPROFILE\.workbuddy\skills\writer-temp\data\knowledge-base.md" "$env:USERPROFILE\.workbuddy\skills\writer\data\"
+
+# 4. 清理临时目录（可选）
+Remove-Item -Recurse -Force "$env:USERPROFILE\.workbuddy\skills\writer-temp"
+```
+
+> **用 CMD 的用户**：把 `$env:USERPROFILE` 换成 `%USERPROFILE%`，把 `Copy-Item` 换成 `copy`，把 `New-Item` 换成 `mkdir`。
+
+### 🍎 macOS / 🐧 Linux
+
+打开 **Terminal**：
 
 ```bash
-# 1. 创建技能目录
-mkdir -p ~/.workbuddy/skills/writer/references
-mkdir -p ~/.workbuddy/skills/writer/data
+# 1. 克隆仓库
+git clone https://github.com/yuandd2014/write-skill.git ~/.workbuddy/skills/writer-temp
 
-# 2. 复制核心文件
-cp SKILL.md ~/.workbuddy/skills/writer/
-cp references/writing-guide.md ~/.workbuddy/skills/writer/references/
+# 2. 创建目标目录并复制文件
+mkdir -p ~/.workbuddy/skills/writer/{references,data}
+cp ~/.workbuddy/skills/writer-temp/SKILL.md ~/.workbuddy/skills/writer/
+cp ~/.workbuddy/skills/writer-temp/references/writing-guide.md ~/.workbuddy/skills/writer/references/
+cp ~/.workbuddy/skills/writer-temp/data/knowledge-base.md ~/.workbuddy/skills/writer/data/
 
-# 3. 初始化数据目录（在工作空间内）
-mkdir -p .workbuddy/writer/
-cp data/knowledge-base.md .workbuddy/writer/
-cp data/user-profile.example.md .workbuddy/writer/user-profile.md
-
-# 4. 在用户画像中填写你的信息
-# 编辑 .workbuddy/writer/user-profile.md
+# 3. 清理临时目录
+rm -rf ~/.workbuddy/skills/writer-temp
 ```
 
-#### 方式二：通过 WorkBuddy 技能管理
+---
 
-1. 打开 CodeBuddy / WorkBuddy
-2. 在左侧找到"技能"或"Skills"面板
-3. 点击"添加技能" → "从本地导入"
-4. 选择本项目根目录（`SKILL.md` 所在路径）
-5. 初始化数据目录：
-   ```bash
-   mkdir -p .workbuddy/writer/
-   cp data/knowledge-base.md .workbuddy/writer/
-   cp data/user-profile.example.md .workbuddy/writer/user-profile.md
-   ```
+## 初始化数据（所有方式都需要这一步）
 
-### 验证安装
+安装完 Skill 文件后，还需要初始化你的**个人数据**。这些数据存在你的**工作空间（workspace）**里——也就是你每次对话对应的那个项目目录。
 
-完成安装后，在 AI 对话中输入：
+### 🪟 Windows (PowerShell)
 
+```powershell
+# 在你当前的工作空间目录下执行：
+$workspace = "这里换成你的工作空间路径"
+New-Item -ItemType Directory -Force -Path "$workspace\.workbuddy\writer"
+Copy-Item "$env:USERPROFILE\.workbuddy\skills\writer\data\knowledge-base.md" "$workspace\.workbuddy\writer\"
+Copy-Item "$env:USERPROFILE\.workbuddy\skills\writer\data\user-profile.example.md" "$workspace\.workbuddy\writer\user-profile.md"
 ```
-帮我写一封毕业时写给同学的信
+
+或者更简单——**让 Writer 自己初始化**：
+
+> 在对话中说 *"帮我初始化 writer 数据"*，它会自动创建文件并引导你填写画像。
+
+### 🍎 macOS / 🐧 Linux
+
+```bash
+# 在你当前的工作空间目录下执行：
+mkdir -p .workbuddy/writer
+cp ~/.workbuddy/skills/writer/data/knowledge-base.md .workbuddy/writer/
+cp ~/.workbuddy/skills/writer/data/user-profile.example.md .workbuddy/writer/user-profile.md
 ```
+
+### 编辑你的画像
+
+打开 `.workbuddy/writer/user-profile.md`，填写以下信息：
+
+- 你的基本信息（名字、城市、职业等）
+- 你喜欢的作家和作品
+- 写作风格偏好（克制 / 抒情 / 幽默 / 理性……）
+- 常用的写作场景（朋友圈文案 / 小说 / 学术 / 工作邮件……）
+
+> 💡 **不用一次填满。** 可以先随便写几句，后续 Writer 会根据对话逐步完善你的画像。
+
+---
+
+## 验证安装
+
+在 AI 对话中输入任意一句：
+
+> "帮我写一封毕业时写给同学的信"
 
 或
 
-```
-去学习一些优秀的散文素材
-```
+> "去学习一些优秀的散文素材"
 
-如果 Writer 以作家第一人称回应并主动读取知识库，即表示部署成功。
+如果 Writer 以**作家第一人称**回应、主动读取知识库 → **部署成功** ✅
 
 ---
 
 ## 📂 项目结构
 
 ```
-writer-skill/
+write-skill/
 ├── SKILL.md                          # （核心）技能定义：作家人格 + 行为逻辑
-├── LICENSE                           # MIT 许可
+├── LICENSE                           # MIT 许可证
 ├── README.md                         # 本文件
-├── .gitignore                        # Git 排除规则
 │
 ├── references/
 │   └── writing-guide.md              # 写作方法论参考（修辞/文体/审稿清单）
 │
 ├── data/
-│   ├── knowledge-base.md             # 知识库模板（不含个人信息，可直接使用）
-│   └── user-profile.example.md       # 用户画像示例文件（用于初始化）
+│   ├── knowledge-base.md             # 知识库模板（开箱即用）
+│   └── user-profile.example.md       # 画像模板（复制为 user-profile.md 后填写）
 │
 └── docs/
     └── DEPLOY.md                     # 详细部署与配置指南
 ```
 
-### 数据文件说明
+### 文件存放位置速查
 
-使用过程中，以下文件会在你的 **工作空间** 内自动生成或更新：
-
-| 文件 | 路径示例 | 是否提交到 Git | 说明 |
-|------|----------|---------------|------|
-| `knowledge-base.md` | `.workbuddy/writer/knowledge-base.md` | ❌ 个人数据 | 写作知识库，由 Writer 自动学习填充 |
-| `user-profile.md` | `.workbuddy/writer/user-profile.md` | ❌ 个人数据 | 你的画像，包含个人信息 |
-
-> 这些文件位于 `.workbuddy/writer/` 下，默认已被 `.gitignore` 排除，**不会上传到公开仓库**。
+| 文件 | 存放位置 | 是否同步到 Git |
+|------|----------|---------------:|
+| SKILL.md + references/ | `~/.workbuddy/skills/writer/`（全局共享） | ✅ 公开 |
+| knowledge-base.md | `~/.workbuddy/writer/` 或 `{workspace}/.workbuddy/writer/` | ❌ 个人数据 |
+| user-profile.md | `{workspace}/.workbuddy/writer/` | ❌ 个人隐私 |
 
 ---
 
@@ -138,56 +201,66 @@ writer-skill/
 > "补充广告文案方面的知识"
 > "学点演讲稿的经典范本"
 
-Writer 会自动搜索网络、提炼精华，追加到知识库中。
+Writer 会自动搜索网络、提炼精华、追加到知识库中。
 
 ---
 
-## ⚙️ 自定义配置
+## ⚙️ 自定义
 
-### 调整学习内容偏好
+### 调整学习方向
 
-编辑 `SKILL.md` 中"学习模式"章节的"确定主题方向"列表，增加或减少学习领域。
+编辑 `SKILL.md` 中"学习模式"章节的主题列表，增减学习领域（诗歌 / 散文 / 广告 / 演讲 / 非虚构……）。
 
-### 修改写作风格
+### 调整写作风格
 
-在 `user-profile.md` 的"风格偏好"区块填写你喜欢的方向，Writer 会自动调整产出风格。
+编辑 `user-profile.md` 中的"风格偏好"，Writer 会自动适配。
 
 ---
 
 ## 🔒 隐私安全
 
-- **你的个人数据始终留在本地**。`user-profile.md` 和 `memory/` 目录被 `.gitignore` 排除，不会提交到公开仓库
-- 知识库中不包含任何用户身份信息，可放心公开
-- Writer 的知识来源于公共网络文本，不涉及私人数据泄露
+- **个人数据始终留在本地** — `user-profile.md` 和运行时 memory 被 `.gitignore` 排除，不会上传
+- **知识库不含身份信息** — 公开的知识库模板可直接使用，不含任何私人数据
+- **学习来源均为公开文本** — 来自公共网站，不涉及私人数据
 
 ---
 
 ## 🧩 技术原理
 
-Writer 基于 CodeBuddy / WorkBuddy 的 **Skill 系统** 构建。每次触发时：
+Writer 基于 CodeBuddy / WorkBuddy 的 **Skill 系统** 构建。每次触发时的流程：
 
-1. **读取知识库** → 加载已积累的写作素材
-2. **读取用户画像** → 了解用户风格和偏好
-3. **进入写作/学习状态** → 根据需求输出
-
-知识库采用 **结构化分类存储**：
 ```
-🔖 金句收藏 → 📐 结构范例 → 🎨 修辞手法 → 🌊 节奏样本 → 💡 技法要点 → 📚 风格样本库
+触发关键词 → 加载知识库 → 读取用户画像 → 以作家身份响应 → 可选：自动学习入库
 ```
 
-学习流程借鉴了 **深度报道式的信息挖掘**（参考李海鹏非虚构写作方法论），结合了 **散文式的审美提炼**（参考汪曾祺/史铁生的语言美学）。
+知识库采用结构化分类存储：
+
+```
+金句收藏 → 结构范例 → 修辞手法 → 节奏样本 → 技法要点 → 风格样本库
+```
+
+学习流程借鉴了**深度报道式的信息挖掘**（李海鹏非虚构方法论），结合了**散文式的审美提炼**（汪曾祺 / 史铁生语言美学）。
 
 ---
 
 ## 🤝 贡献
 
-欢迎提交 Issue 或 PR：
-- 建议新的学习主题方向
-- 推荐优质写作素材来源
-- 报告问题或提出改进
+欢迎通过以下方式参与：
+
+- **提 Issue** — 建议新的学习主题、推荐优质素材来源、报告问题
+- **提 PR** — 改进文档、修复 bug、扩展知识库内容
+
+---
+
+## 📊 成长记录
+
+| 日期 | 里程碑 |
+|------|--------|
+| 2026-05-04 | v1.0 — 初版发布，7种写作模式 + 双轮学习完成 |
+| 2026-05-05 | 开源至 GitHub，多平台安装指南完善 |
 
 ---
 
 ## 📝 许可
 
-本项目采用 **MIT License** 开源。
+本项目采用 [MIT License](LICENSE) 开源。
